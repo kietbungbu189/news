@@ -15,6 +15,7 @@ from src.config import SOURCE_NAME
 ## but not for this, in this create a list instead (post 1 arrives: flatten_data['posttext'] = "Hello world"
 ##                                                then post 2 arrives: flatten_data['posttext'] = "I love Canada" -> Post 2 erases Post 1!)
 ## this does NOT create a list instead of a dictionary, this creates a LIST of dictionary
+
 def parse_news(html):
     flatten_data_list = []
 #for post in line_or_data:
@@ -65,6 +66,8 @@ def parse_news(html):
 
 #this is already in "html" parameter 
 #    file_or_data_transform = scrape_news(session, page_number_parse_book)
+
+#******4 get data (or Parse Response)******
     line_BeautifulSoup_parsed = BeautifulSoup(html, "html.parser")
 #if just line_BeautifulSoup_parsed, the loop only works on <html>:
 #<html><body><ul><li>Apple</li><li>Banana</li></ul></body></html>
@@ -84,6 +87,8 @@ def parse_news(html):
 #2. Keeping Each Book's Data Paired Together
 #If you only want a list of titles, you don't actually need product_pod—you could just search for soup.find_all("h3") directly.
 #However, if you want to scrape multiple details per book (like Title + Price + Star Rating), grabbing the product_pod container first is essential
+
+#******5 flatten data (or Loop & Flatten)******
     for tag in line_BeautifulSoup_parsed.find_all("tr", class_="athing"):
 #        print(line_or_data.strip())
 #Why we use ["title"] instead of .text: Look closely at the HTML snippet above. The visible text...
@@ -91,6 +96,8 @@ def parse_news(html):
 #... long! However, the hidden title="A Light in the Attic" attribute inside the <a ...> tag...
 #... always holds the complete, uncut book title
 #        tag_BeautifulSoup_parsed = {"title": tag.text}
+
+#******6 Extract Fields******
         tag_BeautifulSoup_parsed_articleid = tag.get("id")
 #title is directly in the product_pod box but to find e.g price you have to... 
 #... open a sub-box in that named "price_colour"

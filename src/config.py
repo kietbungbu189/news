@@ -7,6 +7,8 @@ LOG = PROJECT_ROOT / "logs" / "log.txt"
 HIST = PROJECT_ROOT / "docs" / "histogram.png"
 BAR_CHART = PROJECT_ROOT / "docs" / "bar_chart.png"
 PIE_CHART = PROJECT_ROOT / "docs" / "pie_chart.png"
+
+#******1. define connection - (or URL & Params)******
 WEBSITE = "https://books.toscrape.com/catalogue/page-{page}.html"
 RATING_MAP = {
     "One": 1,

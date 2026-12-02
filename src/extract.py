@@ -13,8 +13,12 @@ def extract_website(session, path):
 #this is to call 1-off connection
 #    response_or_file = requests.get(path)
 #this is to call reusable connections
+
+#******2. create connection (or Fetch Data)******
     try:
         response_or_file = session.get(path, timeout=10)
+
+#******3 check status******
         if response_or_file.status_code == 200:
             pass
         else:

@@ -52,10 +52,6 @@ def main():
 
     log_analysis(df)
 
-#    rate = rating_count(df)
-#    top = top_10(df)
-#    graph(df, top, rate)
-
 if __name__ == "__main__":
     main()
 
