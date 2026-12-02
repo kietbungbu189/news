@@ -48,6 +48,8 @@ def main():
 #Instead, assign your company_sent list directly as a new column after the loop finishes
     mc["Company sentiment"] = company_sent
 
+
+#******7 Export to CSV******
     create_csv(mc, OUTPUT_CSV)
 
     log_analysis(df)
