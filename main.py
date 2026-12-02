@@ -7,9 +7,6 @@ from src.transform import parse_news
 from src.config import OUTPUT_CSV
 import pandas as pd
 from src.log import log_analysis
-from src.analytics import graph
-from src.analytics import top_10
-from src.analytics import rating_count
 from src.load import create_db
 from src.config import DB
 from src.config import COMPANIES

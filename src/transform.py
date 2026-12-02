@@ -121,7 +121,8 @@ def parse_news(html):
                 tag_BeautifulSoup_parsed_publishat3 = tag_BeautifulSoup_parsed_publishat2["title"].split()[0]
         tag_BeautifulSoup_parsed_url = tag_BeautifulSoup_parsed_headline["href"]
         tag_BeautifulSoup_parsed_url2 = urljoin(NEWS_WEBSITE.format(page=1), tag_BeautifulSoup_parsed_url)
-        tag_BeautifulSoup_parsed_text = tag_BeautifulSoup_parsed_headline2
+        tag_BeautifulSoup_parsed_text = tag_BeautifulSoup_parsed_publishat.find("td", class_="subtext")
+        tag_BeautifulSoup_parsed_text2 = tag_BeautifulSoup_parsed_text.get_text(" ", strip=True)
 #remove the square brackets [ ] and inner curly braces { } inside .append(...) so it...
 #... appends a single dictionary instead of a list of 5 tiny dictionaries
 #removing the extra braces will cause a SyntaxError because...
@@ -131,7 +132,7 @@ def parse_news(html):
                                 "Source": tag_BeautifulSoup_parsed_source, 
                                 "Publish at": tag_BeautifulSoup_parsed_publishat3, 
                                 "URL": tag_BeautifulSoup_parsed_url2,
-                                "Text": tag_BeautifulSoup_parsed_text})
+                                "Text": tag_BeautifulSoup_parsed_text2})
     return flatten_data_list
 
 
