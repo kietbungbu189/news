@@ -7,6 +7,7 @@ from src.extract import extract_website
 from urllib.parse import urljoin
 from src.config import NEWS_WEBSITE
 from src.config import SOURCE_NAME
+import requests
 
 ##3 flatten data
 ##flatten_data = {} a dictionary only holds 1 value per key, works for {'Timestamp': [data_from_internetorfile['timestamp']], 
@@ -121,6 +122,20 @@ def parse_news(html):
                 tag_BeautifulSoup_parsed_publishat3 = tag_BeautifulSoup_parsed_publishat2["title"].split()[0]
         tag_BeautifulSoup_parsed_url = tag_BeautifulSoup_parsed_headline["href"]
         tag_BeautifulSoup_parsed_url2 = urljoin(NEWS_WEBSITE.format(page=1), tag_BeautifulSoup_parsed_url)
+
+#just like you made a second requests.get(a2, ...) call inside your YouTube loop to fetch video statistics.
+#        for item in tag_BeautifulSoup_parsed_url2.items():
+        parameter2 = {}
+        conn = requests.get(tag_BeautifulSoup_parsed_url2, params=parameter2)
+        response_or_file = conn.text
+        parsed_url = BeautifulSoup(response_or_file, "html.parser")
+        article = parsed_url.find_all("p")
+        article3 = []
+        for item in article:
+#With HTML (BeautifulSoup), you don't use .items() at all—you loop directly over the...
+#... list returned by .find_all()
+                article2 = item.get_text()
+                article3.append(article2) 
         tag_BeautifulSoup_parsed_text = tag_BeautifulSoup_parsed_publishat.find("td", class_="subtext")
         tag_BeautifulSoup_parsed_text2 = tag_BeautifulSoup_parsed_text.get_text(" ", strip=True)
 #remove the square brackets [ ] and inner curly braces { } inside .append(...) so it...
