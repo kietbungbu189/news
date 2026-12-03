@@ -135,9 +135,10 @@ def parse_news(html):
 #With HTML (BeautifulSoup), you don't use .items() at all—you loop directly over the...
 #... list returned by .find_all()
                 article2 = item.get_text()
-                article3.append(article2) 
-        tag_BeautifulSoup_parsed_text = tag_BeautifulSoup_parsed_publishat.find("td", class_="subtext")
-        tag_BeautifulSoup_parsed_text2 = tag_BeautifulSoup_parsed_text.get_text(" ", strip=True)
+                article3.append(article2)
+#The list article3 is ready for join() 
+        joined = " ".join(article3)
+        tag_BeautifulSoup_parsed_text = joined
 #remove the square brackets [ ] and inner curly braces { } inside .append(...) so it...
 #... appends a single dictionary instead of a list of 5 tiny dictionaries
 #removing the extra braces will cause a SyntaxError because...
@@ -147,7 +148,7 @@ def parse_news(html):
                                 "Source": tag_BeautifulSoup_parsed_source, 
                                 "Publish at": tag_BeautifulSoup_parsed_publishat3, 
                                 "URL": tag_BeautifulSoup_parsed_url2,
-                                "Text": tag_BeautifulSoup_parsed_text2})
+                                "Text": tag_BeautifulSoup_parsed_text})
     return flatten_data_list
 
 
